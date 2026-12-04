@@ -1,0 +1,171 @@
+---
+// Clean SVG comparison: the same bundle check as prime-integer arithmetic and as sparse counts
+---
+
+<div class="chart-container" aria-label="AutoCombo worked example: prime-integer encoding versus sparse count map">
+  <div class="chart-header">
+    <span class="chart-badge">Worked Example</span>
+    <span class="chart-title">Divisibility on Integers, Comparison on Counts: The Same Answer</span>
+  </div>
+
+  <div class="svg-wrapper">
+    <svg viewBox="0 0 720 262" class="extrapolation-svg" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Column headers -->
+      <text x="300" y="26" class="x-label" text-anchor="middle">Prime-Integer Encoding</text>
+      <text x="300" y="42" class="x-sublabel" text-anchor="middle">cola = 2 · tea = 3 · water = 5</text>
+      <text x="565" y="26" class="x-label" text-anchor="middle">Sparse Count Map</text>
+      <text x="565" y="42" class="x-sublabel" text-anchor="middle">store the exponents, never the integer</text>
+
+      <line x1="20" y1="56" x2="700" y2="56" stroke="var(--border)" stroke-width="1.5" />
+      <line x1="435" y1="62" x2="435" y2="250" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
+
+      <!-- Row: Cart -->
+      <text x="20" y="88" class="axis-title">Cart</text>
+      <text x="300" y="88" class="legend-text" text-anchor="middle">S = 2³ · 3² · 5 = 360</text>
+      <text x="565" y="88" class="legend-text" text-anchor="middle">{'{'} cola: 3, tea: 2, water: 1 {'}'}</text>
+      <line x1="20" y1="104" x2="700" y2="104" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
+
+      <!-- Row: Bundle -->
+      <text x="20" y="132" class="axis-title">Bundle</text>
+      <text x="300" y="132" class="legend-text" text-anchor="middle">C = 2² · 3 = 12</text>
+      <text x="565" y="132" class="legend-text" text-anchor="middle">{'{'} cola: 2, tea: 1 {'}'}</text>
+      <line x1="20" y1="148" x2="700" y2="148" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
+
+      <!-- Row: Eligibility test -->
+      <text x="20" y="176" class="axis-title">Eligible?</text>
+      <text x="300" y="176" class="val-label val-accent" text-anchor="middle">360 mod 12 = 0  ✓</text>
+      <text x="565" y="176" class="val-label val-accent" text-anchor="middle">2 ≤ 3 and 1 ≤ 2  ✓</text>
+      <line x1="20" y1="192" x2="700" y2="192" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
+
+      <!-- Row: Residual cart -->
+      <text x="20" y="220" class="axis-title">Residual</text>
+      <text x="300" y="220" class="legend-text" text-anchor="middle">360 / 12 = 30 = 2 · 3 · 5</text>
+      <text x="565" y="220" class="legend-text" text-anchor="middle">{'{'} cola: 1, tea: 1, water: 1 {'}'}</text>
+
+      <!-- Cost footer -->
+      <text x="300" y="248" class="x-sublabel" text-anchor="middle">cost grows with the bit length of S</text>
+      <text x="565" y="248" class="x-sublabel" text-anchor="middle">expected O(k), k = distinct items in bundle</text>
+    </svg>
+  </div>
+  <p class="chart-caption">
+    A cart of three colas, two teas, and one water, checked against a bundle of two colas and one tea. Divisibility of prime products and comparison of item counts are the same test, because the counts are exactly the prime exponents. Subtracting counts yields the residual cart without generating primes or big integers.
+  </p>
+</div>
+
+<style>
+  .chart-container {
+    margin: 1.5rem 0 1.25rem 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.15rem 1.25rem 0.9rem 1.25rem;
+    background: var(--surface);
+  }
+
+  .chart-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .chart-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  .chart-title {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .svg-wrapper {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .extrapolation-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .axis-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--muted);
+  }
+
+  .axis-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    fill: var(--muted);
+  }
+
+  .x-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--text);
+  }
+
+  .x-sublabel {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    fill: var(--muted);
+  }
+
+  .val-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .val-accent {
+    fill: var(--accent);
+  }
+
+  .val-muted {
+    fill: var(--muted);
+  }
+
+  .legend-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text);
+  }
+
+  .chart-caption {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0.75rem 0 0 0;
+  }
+
+  @media (max-width: 640px) {
+    .chart-container {
+      padding: 0.85rem 0.75rem;
+    }
+
+    .svg-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.35rem;
+    }
+
+    .extrapolation-svg {
+      min-width: 560px;
+    }
+  }
+</style>

@@ -33,6 +33,12 @@ const summaryHtml = data.summary ? renderInlineMath(data.summary) : null;
     ) : (
       data.author
     )}
+    {data.coAuthors?.map((co: { name: string; url?: string }) => (
+      <>
+        {' & '}
+        {co.url ? <a href={co.url}>{co.name}</a> : co.name}
+      </>
+    ))}
   </p>
 
   {summaryHtml && (

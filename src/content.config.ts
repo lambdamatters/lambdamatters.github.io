@@ -10,12 +10,17 @@ const reports = defineCollection({
     title: z.string(),
     author: z.string(),
     authorUrl: z.string().optional(),
+    coAuthors: z.array(z.object({
+      name: z.string(),
+      url: z.string().optional(),
+    })).optional(),
     institution: z.string().default('LambdaMatters'),
     date: z.string(),
     formattedDate: z.string(),
     disciplines: z.string(),
     summary: z.string().optional(),
     ogImage: z.string().optional(),
+    metricsTitle: z.string().optional(),
     metrics: z.array(z.object({
       num: z.string(),
       label: z.string(),

@@ -40,6 +40,21 @@ This document establishes the canonical registry of all existing artifacts publi
 
 ---
 
+### Report 03: AutoCombo
+* **Full Title:** AutoCombo: From Prime-Factor Divisibility to Sparse Multiset Arithmetic for Promotional Bundle Matching
+* **Authors:** Raghu Ugare & Vijay Anant
+* **Canonical Citation:** `LM-TR-2026-03` (November 2026)
+* **Core Insight:** Assigning a distinct prime to each product makes bundle containment exact integer divisibility. In practice the integer is never built: the prime exponents are item counts, so divisibility becomes count comparison and division becomes count subtraction over a sparse map.
+* **Key Properties:**
+  * Exact eligibility test, proved equivalent to divisibility
+  * Expected $O(k)$ per bundle check ($k$ = distinct items in the bundle), independent of catalog size
+  * Eligibility kept distinct from optimal offer selection (an integer program)
+* **Primary Artifacts:**
+  * Technical Report: `paper/autocombo.pdf`, served as `/files/autocombo.pdf`
+  * Source Repository: https://github.com/lambdamatters/autocombo (Python implementation, LaTeX source; MIT License)
+
+---
+
 ## 2. Systems & Protocols
 
 ### Compitent
@@ -66,11 +81,7 @@ This document establishes the canonical registry of all existing artifacts publi
 
 ## 3. Algorithms & Mathematical Papers
 
-### AutoCombo
-* **Authors:** Raghu Ugare & Vijay Anant
-* **Title:** A fast, simple algorithm to compute optimal 'combo'
-* **Core Mathematical Insight:** By viewing items in a catalog as unique prime numbers, shopping carts and item combos become unique composite numbers. Multiset subset containment collapses into a single integer modulo divisibility operation ($S \equiv 0 \pmod{C}$).
-* **Format:** Mathematica / Algorithm Note
+AutoCombo is now published as Report 03; see Section 1.
 
 ---
 

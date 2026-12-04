@@ -7,6 +7,7 @@ import DataTable from '../../components/DataTable.astro';
 import ReferencesList from '../../components/ReferencesList.astro';
 import ExtrapolationChart from '../../components/ExtrapolationChart.astro';
 import LifecycleDiagram from '../../components/LifecycleDiagram.astro';
+import CancellationDiagram from '../../components/CancellationDiagram.astro';
 import { stripMath } from '../../utils/math';
 
 export async function getStaticPaths() {
@@ -49,11 +50,14 @@ const scholarlyArticleSchema = {
   datePublished: data.date,
   url: new URL(Astro.url.pathname, 'https://lambdamatters.com').href,
   image: reportOgImage,
-  author: {
+  author: [
+    { name: data.author, url: data.authorUrl },
+    ...(data.coAuthors || []),
+  ].map((a) => ({
     '@type': 'Person',
-    name: data.author,
-    url: data.authorUrl ? new URL(data.authorUrl, 'https://lambdamatters.com').href : undefined,
-  },
+    name: a.name,
+    url: a.url ? new URL(a.url, 'https://lambdamatters.com').href : undefined,
+  })),
   publisher: {
     '@type': 'Organization',
     name: 'LambdaMatters',
@@ -89,12 +93,22 @@ const scholarlyArticleSchema = {
       <h1 class="dossier-title">{data.title}</h1>
 
       <div class="dossier-byline">
-        <span class="byline-label">Author:</span>
+        <span class="byline-label">{data.coAuthors?.length ? 'Authors:' : 'Author:'}</span>
         {data.authorUrl ? (
           <a href={data.authorUrl} class="author-name">{data.author}</a>
         ) : (
           <span class="author-name">{data.author}</span>
         )}
+        {data.coAuthors?.map((co) => (
+          <>
+            <span class="author-sep">&amp;</span>
+            {co.url ? (
+              <a href={co.url} class="author-name">{co.name}</a>
+            ) : (
+              <span class="author-name">{co.name}</span>
+            )}
+          </>
+        ))}
         <span class="author-org">· LambdaMatters Research Studio</span>
       </div>
 
@@ -133,7 +147,7 @@ const scholarlyArticleSchema = {
 
     <!-- Key Empirical Metrics (Executive Highlights) -->
     <section class="dossier-section">
-      <h2 class="section-title">Verified Empirical Results</h2>
+      <h2 class="section-title">{data.metricsTitle || 'Verified Empirical Results'}</h2>
       <MetricsGrid metrics={data.metrics} />
     </section>
 
@@ -150,6 +164,12 @@ const scholarlyArticleSchema = {
       <section class="dossier-section">
         <h2 class="section-title">Empirical Extrapolation Breakdown</h2>
         <ExtrapolationChart />
+      </section>
+    )}
+    {report.id === 'autocombo' && (
+      <section class="dossier-section">
+        <h2 class="section-title">Two Representations, One Algebra</h2>
+        <CancellationDiagram />
       </section>
     )}
     {report.id === 'compiled-intent' && (
@@ -247,6 +267,10 @@ const scholarlyArticleSchema = {
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-color: var(--border);
+  }
+
+  .author-sep {
+    color: var(--muted);
   }
 
   .author-org {

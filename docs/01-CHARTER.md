@@ -36,7 +36,7 @@ Mathematics gives us language and structure. Functional programming teaches us t
 LambdaMatters is built on a long-standing intellectual friendship and collaborative history:
 
 * **2010s:** Professional colleagues, then friends, then collaborators exploring programming languages, discrete mathematics, and software design.
-* **AutoCombo:** Co-authored the prime-factorization multiset algorithm, applying the Fundamental Theorem of Arithmetic to collapse complex retail combo selection into integer divisibility.
+* **AutoCombo:** Co-authored the prime-factorization multiset algorithm, applying the Fundamental Theorem of Arithmetic to turn retail bundle eligibility into integer divisibility. Revised in 2026 as a sparse multiset implementation (Report 03, `LM-TR-2026-03`).
 * **Functional Conf 2018:** Joint presentation under the Lambda Matters banner: *(Why?) Should You Know Category Theory?*, exploring how categorical abstractions structure software complexity.
 * **Functional Conf 2019:** Joint presentation: *Have You GADT? GADTs for Eliminating Runtime Checks*, demonstrating how expressive type systems move errors from runtime to compile time.
 * **Today:** Expanding into distributed state architectures (*Akshara*), invariant verification for autonomous coding agents (*Compiled Intent*), and data-driven physical law discovery (*Newton Reborn*).

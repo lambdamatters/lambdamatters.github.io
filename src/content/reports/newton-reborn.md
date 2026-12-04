@@ -68,7 +68,9 @@ Three discovery procedures run on both the raw and the VAE-denoised data:
 
 1. **Sparse power-law regression (Lasso):** In log space, the distance exponent is recovered as exactly $-2.000$ from VAE-denoised data, versus $-2.158$ from the raw noisy data.
 2. **Genetic Programming (GP):** An unconstrained evolutionary search over expression trees built from $\{+, -, \times, \div, \text{square}, \sqrt{\cdot}\}$, with no power-law assumption, converges on the VAE-denoised data within 15 generations to:
-$$m_1 / (r / (m_2 / r)) \equiv \frac{m_1 m_2}{r^2}$$
+$$
+m_1 / (r / (m_2 / r)) \equiv \frac{m_1 m_2}{r^2}
+$$
 3. **Generative RNN Policy (risk-seeking REINFORCE):** An autoregressive recurrent network that emits prefix-notation expression tokens, in the style of Deep Symbolic Regression (Petersen et al., 2021), independently discovers algebraically identical forms from both the raw and the VAE-denoised data (verified numerically to $R^2 = 1.000$ against the hidden ground truth).
 
 Everything (the VAE, the GP search, and the RNN policy including backpropagation through time) is implemented from scratch in NumPy, with no PyTorch, TensorFlow, JAX, or gplearn.

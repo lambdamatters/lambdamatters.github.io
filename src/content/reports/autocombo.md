@@ -60,23 +60,29 @@ A cart is a multiplicity vector $s \in \mathbb{N}_0^n$ over a catalog of $n$ pro
 ### Primes Turn Containment into Divisibility
 Assign a distinct prime $q_i$ to each product and encode a multiset as $\operatorname{enc}(x) = \prod_i q_i^{x_i}$, with the empty cart encoded as $1$. By the fundamental theorem of arithmetic, for any multisets $a$ and $b$:
 
-$$a \preceq b \iff \operatorname{enc}(a) \mid \operatorname{enc}(b)$$
+$$
+a \preceq b \iff \operatorname{enc}(a) \mid \operatorname{enc}(b)
+$$
 
 The encoding is injective, adding items multiplies encodings, and removing a contained bundle is exact division. With cola, tea, and water as $2$, $3$, and $5$, a cart of three colas, two teas, and one water is $S = 2^3 \cdot 3^2 \cdot 5 = 360$. A bundle of two colas and a tea is $12$, and $360 \bmod 12 = 0$, so it is eligible; the cart left over is $360 / 12 = 30$. A bundle of three teas is $27 = 3^3$, which does not divide $360$ (the remainder is $9$), so it is not eligible.
 
 ### The Refinement: Store the Exponents, Not the Integer
-The integer itself is never needed. The divisibility test only ever inspects each prime's exponent, and those exponents are exactly the item counts. Storing the counts directly in a sparse map gives the same algebra with none of the arithmetic: divisibility becomes "every bundle count is at most the cart count," and division becomes subtraction of counts. The paper proves the three conditions equivalent: $a \preceq b$, $\operatorname{enc}(a) \mid \operatorname{enc}(b)$, and "subtracting $a$'s counts from $b$'s never goes negative," with the residual map encoding exactly $\operatorname{enc}(b) / \operatorname{enc}(a)$.
+The integer itself is never needed. The divisibility test only ever inspects each prime's exponent, and those exponents are exactly the item counts. Storing the counts directly in a sparse map gives the same algebra with none of the arithmetic: divisibility becomes "every bundle count is at most the cart count," and division becomes subtraction of counts. The paper proves the three conditions equivalent: $a \preceq b$, $\operatorname{enc}(a) \mid \operatorname{enc}(b)$, and "subtracting each count in $a$ from the matching count in $b$ never goes negative," with the residual map encoding exactly $\operatorname{enc}(b) / \operatorname{enc}(a)$.
 
 In Python this is a `collections.Counter`. The [reference implementation](https://github.com/lambdamatters/autocombo) provides six predicates: `is_contained`, `is_applicable`, `can_apply_n_times`, `are_jointly_applicable`, `remaining_cart`, and `applicable_combos`. Because `Counter` subtraction silently drops nonpositive results, eligibility is always checked before subtracting.
 
 ### Eligibility Is Not Selection
 Two individually eligible bundles can compete for the same units, so knowing which offers apply does not say which to use. With $x_j$ the number of times bundle $j$ is applied and $d_j$ its discount, choosing offers is an integer program:
 
-$$\max_{x \in \mathbb{N}_0^m} \sum_{j=1}^{m} d_j x_j \quad \text{subject to} \quad \sum_{j=1}^{m} c_i^{(j)} x_j \le s_i \;\text{ for every product } i$$
+$$
+\max_{x \in \mathbb{N}_0^m} \sum_{j=1}^{m} d_j x_j \quad \text{subject to} \quad \sum_{j=1}^{m} c_i^{(j)} x_j \le s_i \;\text{ for every product } i
+$$
 
-Greedy choice can fail: a bundle using two colas for a discount of $5$ loses to two single-cola bundles worth $3$ each. The prime encoding gives a compact feasibility test for any candidate selection $x$, where $B_j$ is bundle $j$'s encoding:
+Greedy choice can fail: a bundle using two colas for a discount of $5$ loses to two single-cola bundles worth $3$ each. The prime encoding gives a compact feasibility test for any candidate selection $x$, where $B_j$ is the encoding of bundle $j$:
 
-$$\prod_{j=1}^{m} B_j^{x_j} \;\Big|\; S$$
+$$
+\prod_{j=1}^{m} B_j^{x_j} \;\Big|\; S
+$$
 
 It does not, however, remove the search. Caps, exclusions, and stacking rules add further constraints.
 

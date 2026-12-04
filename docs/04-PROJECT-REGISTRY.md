@@ -50,7 +50,8 @@ This document establishes the canonical registry of all existing artifacts publi
   * Expected $O(k)$ per bundle check ($k$ = distinct items in the bundle), independent of catalog size
   * Eligibility kept distinct from optimal offer selection (an integer program)
 * **Primary Artifacts:**
-  * Technical Report: `paper/autocombo.pdf`, served as `/files/autocombo.pdf`
+  * Technical Report: `paper/Autocombo_V2_0.pdf` (Version 2.0), served as `/files/autocombo.pdf`
+  * Original Paper: `paper/Autocombo_v1.pdf` (Version 1.0, July 2014)
   * Source Repository: https://github.com/lambdamatters/autocombo (Python implementation, LaTeX source; MIT License)
 
 ---

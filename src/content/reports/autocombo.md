@@ -37,6 +37,8 @@ tableData:
     - ["Residual cart", "s − c", "S / C", "subtract counts"]
     - ["Cost of one eligibility check", "", "grows with the bit length of S", "expected O(k)"]
     - ["Cost of a fresh residual cart", "", "big-integer division", "O(u + k)"]
+references:
+  - "Ugare, R., & Anant, V. (2014). A Fast, Simple Algorithm to Compute the Optimal 'Combo' (AutoCombo, Version 1.0). LambdaMatters."
 bibtexId: "bibtex-03"
 bibtex: |
   @techreport{ugare2026autocombo,

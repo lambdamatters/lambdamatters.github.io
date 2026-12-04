@@ -50,8 +50,8 @@ Nothing is featured on the LambdaMatters front page unless it meets the **Triple
 LambdaMatters is a partnership of two independent thinkers, not an anonymous corporation.
 
 * **Explicit Attribution:** Every report, project, and algorithm explicitly names the primary author(s).
-  * *Report 01 (Compiled Intent):* Vijay Anant
-  * *Report 02 (Newton Reborn):* Raghu Ugare
+  * *Report 01 (Newton Reborn):* Raghu Ugare
+  * *Report 02 (Compiled Intent):* Vijay Anant
   * *AutoCombo & Functional Conf Talks:* Vijay Anant & Raghu Ugare
 * **The Author Bridge:** Author names must always link directly to the founder's canonical personal website. 
 

@@ -11,14 +11,15 @@ This document establishes the canonical registry of all existing artifacts publi
 * **Subtitle:** A Variational-Autoencoder-Centered Pipeline for Data-Driven Physical Law Discovery
 * **Author:** Raghu Ugare
 * **Canonical Citation:** `LM-TR-2026-01` (October 2026)
-* **Core Law:** Black-box neural networks fit training curves ($R^2 = 0.940$) but fail sharply under extrapolation ($R^2 = 0.626$ with 5.9x error). Combining VAE information bottlenecks with symbolic regression recovers exact physical equations.
+* **Core Law:** Black-box neural networks fit training curves ($R^2 = 0.996$ in-range) but fail sharply under extrapolation ($R^2 = 0.626$ at 1000x, median error x5.92). Combining VAE information bottlenecks with symbolic regression recovers exact physical equations.
 * **Key Metrics:**
   * Algebraic Recovery: Exact $m_1 m_2 / r^2$ recovered ($R^2 = 1.000$)
   * 1000x Extrapolation Retention: $R^2 = 0.998$ (vs $0.626$ for neural MLP)
   * VAE Denoising Gain: 11.4% log-space MSE reduction
 * **Primary Artifacts:**
-  * Technical Report: `Newton_Reborn_Writeup.pdf`
-  * Symbolic Discovery Pipeline: Genetic programming + deep RNN policy gradient (REINFORCE)
+  * Technical Report: `Newton_Reborn_arXiv_Style.pdf` (arXiv-style preprint, served as `/files/newton-reborn.pdf`)
+  * Source Repository: https://github.com/raghuugare/newton_reborn (code, data, LaTeX sources; MIT License)
+  * Symbolic Discovery Pipeline: Lasso power-law regression + genetic programming + RNN policy trained with risk-seeking REINFORCE, plus a GP-seeded hybrid (Hayes et al., 2025)
 
 ---
 

@@ -10,16 +10,20 @@
 
   <div class="svg-wrapper">
     <svg viewBox="0 0 720 280" class="extrapolation-svg" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Grid Lines & Background -->
+      <!-- Grid Lines & Background (linear scale: R² 0.5 to 1.0, 330px per unit) -->
       <line x1="80" y1="40" x2="680" y2="40" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
-      <line x1="80" y1="95" x2="680" y2="95" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
-      <line x1="80" y1="150" x2="680" y2="150" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
+      <line x1="80" y1="73" x2="680" y2="73" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
+      <line x1="80" y1="106" x2="680" y2="106" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
+      <line x1="80" y1="139" x2="680" y2="139" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
+      <line x1="80" y1="172" x2="680" y2="172" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
       <line x1="80" y1="205" x2="680" y2="205" stroke="var(--border)" stroke-width="1.5" />
 
       <!-- Y-Axis Labels (R² Score) -->
       <text x="68" y="44" class="axis-label" text-anchor="end">1.0</text>
-      <text x="68" y="99" class="axis-label" text-anchor="end">0.9</text>
-      <text x="68" y="154" class="axis-label" text-anchor="end">0.7</text>
+      <text x="68" y="77" class="axis-label" text-anchor="end">0.9</text>
+      <text x="68" y="110" class="axis-label" text-anchor="end">0.8</text>
+      <text x="68" y="143" class="axis-label" text-anchor="end">0.7</text>
+      <text x="68" y="176" class="axis-label" text-anchor="end">0.6</text>
       <text x="68" y="209" class="axis-label" text-anchor="end">0.5</text>
       <text x="32" y="125" class="axis-title" transform="rotate(-90 32 125)" text-anchor="middle">Retention (R²)</text>
 
@@ -38,24 +42,24 @@
       <text x="600" y="248" class="x-sublabel" text-anchor="middle">Far planetary regime</text>
 
       <!-- Data Line: Discovered Symbolic Law (flat R² ~ 0.998) -->
-      <!-- Points: (160, 42), (380, 50), (600, 42) -->
-      <path d="M160 42 L380 50 L600 42" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="160" cy="42" r="4.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5" />
-      <circle cx="380" cy="50" r="4.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5" />
-      <circle cx="600" cy="42" r="4.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5" />
+      <!-- Points: R² 0.998, 0.981, 0.998 -->
+      <path d="M160 40.7 L380 46.3 L600 40.7" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="160" cy="40.7" r="4.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5" />
+      <circle cx="380" cy="46.3" r="4.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5" />
+      <circle cx="600" cy="40.7" r="4.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5" />
 
       <!-- Data Callout: Discovered Law -->
       <text x="610" y="36" class="val-label val-accent">R² = 0.998 (flat error: ×1.16)</text>
 
       <!-- Data Line: Black-Box MLP (0.996 -> 0.908 -> 0.626) -->
-      <!-- Points: (160, 43), (380, 91), (600, 170) -->
-      <path d="M160 43 L380 91 L600 170" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="160" cy="43" r="4" fill="var(--muted)" />
-      <circle cx="380" cy="91" r="4" fill="var(--muted)" />
-      <circle cx="600" cy="170" r="4" fill="var(--muted)" />
+      <!-- Points: R² 0.996, 0.908, 0.626 -->
+      <path d="M160 41.3 L380 70.4 L600 163.4" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="160" cy="41.3" r="4" fill="var(--muted)" />
+      <circle cx="380" cy="70.4" r="4" fill="var(--muted)" />
+      <circle cx="600" cy="163.4" r="4" fill="var(--muted)" />
 
       <!-- Data Callout: MLP -->
-      <text x="610" y="176" class="val-label val-muted">R² = 0.626 (error: ×5.92)</text>
+      <text x="610" y="168.4" class="val-label val-muted">R² = 0.626 (error: ×5.92)</text>
 
       <!-- Legend -->
       <g transform="translate(100, 15)">
@@ -70,7 +74,7 @@
     </svg>
   </div>
   <p class="chart-caption">
-    Empirical evaluation of 20,000 lab measurements across 8 orders of magnitude. The black-box neural network fits in-distribution curves but degrades 6-fold under extrapolation. The discovered algebraic law retains R² = 0.998 invariant across scales.
+    Empirical evaluation of 20,000 lab measurements across 8 orders of magnitude. The black-box neural network fits in-distribution curves, but its median error grows from ×1.05 to ×5.92 under extrapolation. The discovered algebraic law retains R² = 0.998 invariant across scales.
   </p>
 </div>
 

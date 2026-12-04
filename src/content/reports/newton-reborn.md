@@ -8,7 +8,7 @@ institution: "LambdaMatters"
 date: "2026-10"
 formattedDate: "October 2026"
 disciplines: "Mathematics · Machine Learning Optimization"
-summary: 'Neural networks fit training curves, not physical laws: a standard MLP reaches $R^2 = 0.996$ in-distribution, but $1000\times$ beyond its training range it falls to $R^2 = 0.626$, with a median prediction off by a factor of $5.92$. If Isaac Newton were born today with a laptop of generative AI tools, could he rediscover gravity without assuming its formula in advance? A from-scratch Variational Autoencoder denoises 20,000 noisy lab measurements, after which genetic programming and an autoregressive RNN policy trained with risk-seeking REINFORCE each independently rediscover the exact inverse-square law ($m_1 m_2 / r^2$). The discovered law keeps $R^2 \ge 0.98$ in every regime tested, including $R^2 = 0.998$ at $1000\times$ extrapolation.'
+summary: 'Can a machine rediscover a law of nature from noisy data alone? This pipeline combines machine learning and genetic programming to rediscover Newton''s law of gravitation ($F \propto m_1 m_2 / r^2$) from 20,000 noisy lab measurements, with no functional form assumed. A from-scratch Variational Autoencoder denoises the data; genetic programming and an RNN policy trained with risk-seeking REINFORCE then each independently find expressions algebraically identical to $m_1 m_2 / r^2$ (verified to $R^2 = 1.000$ against the true law). A black-box neural network reaches $R^2 = 0.996$ in-distribution but falls to $R^2 = 0.626$ at $1000\times$ beyond its training range; the discovered law keeps $R^2 \ge 0.98$ in every regime tested, including $R^2 = 0.998$ at $1000\times$.'
 ogImage: "/reports/newton-reborn-og.png"
 metrics:
   - num: "R² = 1.000"

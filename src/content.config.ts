@@ -26,7 +26,6 @@ const reports = defineCollection({
       label: z.string(),
     })),
     downloadUrl: z.string().optional(),
-    downloadLabel: z.string().default('Download Report (PDF)'),
     repoUrl: z.string().optional(),
     repoLabel: z.string().optional(),
     authorEssayUrl: z.string().optional(),

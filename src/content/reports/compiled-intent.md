@@ -20,7 +20,6 @@ metrics:
   - num: "~820"
     label: "Tokens / Active KV Cache"
 downloadUrl: "https://github.com/vijayanant/compiled-intent-research/releases/latest/download/compiled-intent.pdf"
-downloadLabel: "Download Report (PDF)"
 repoUrl: "https://github.com/vijayanant/compiled-intent"
 repoLabel: "Compitent Engine (Rust) ↗"
 benchmarkUrl: "https://github.com/vijayanant/compiled-intent-research"

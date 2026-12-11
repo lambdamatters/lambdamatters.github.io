@@ -22,7 +22,6 @@ metrics:
   - num: "0"
     label: "Primes or Big Integers Needed"
 downloadUrl: "/files/autocombo.pdf"
-downloadLabel: "Download Report (PDF)"
 repoUrl: "https://github.com/lambdamatters/autocombo"
 repoLabel: "Python Implementation & LaTeX Source ↗"
 isComingSoon: false

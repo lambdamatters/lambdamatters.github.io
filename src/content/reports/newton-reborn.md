@@ -20,7 +20,6 @@ metrics:
   - num: "r = -2.000"
     label: "Discovered Distance Exponent"
 downloadUrl: "/files/newton-reborn.pdf"
-downloadLabel: "Download Report (arXiv-style PDF)"
 repoUrl: "https://github.com/raghuugare/newton_reborn"
 repoLabel: "Code, Data & LaTeX Sources ↗"
 isComingSoon: false

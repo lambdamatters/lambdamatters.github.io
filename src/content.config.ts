@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 
 const reports = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/reports' }),
@@ -46,4 +46,27 @@ const reports = defineCollection({
   }),
 });
 
-export const collections = { reports };
+const projects = defineCollection({
+  loader: file('./src/content/projects.yaml'),
+  schema: z.object({
+    id: z.string(),
+    title: z.string(),
+    titleUrl: z.string(),
+    tag: z.string(),
+    description: z.string(),
+    features: z.array(
+      z.object({
+        label: z.string(),
+        text: z.string(),
+      })
+    ),
+    links: z.array(
+      z.object({
+        label: z.string(),
+        url: z.string(),
+      })
+    ),
+  }),
+});
+
+export const collections = { reports, projects };

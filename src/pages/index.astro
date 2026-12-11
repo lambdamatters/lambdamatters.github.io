@@ -12,40 +12,7 @@ reports.sort(
     b.data.reportNumber.localeCompare(a.data.reportNumber)
 );
 
-const projects = [
-  {
-    id: 'compitent',
-    title: 'Compitent',
-    titleUrl: 'https://github.com/vijayanant/compiled-intent',
-    tag: 'Systems Architecture · Rust MCP',
-    description: 'A headless architectural coprocessor and Model Context Protocol (MCP) server written in Rust that compiles design intent into synchronized Apache Arrow and LanceDB indices.',
-    features: [
-      { label: 'AST-Bounded Parent-Child Chunking', text: 'Streaming Markdown parser ensures 300-character child vectors never cross structural section headers, delivering complete parent headings in a single zero-hop pass.' },
-      { label: 'Hybrid RRF Retrieval', text: 'Combines dense vector search with Tantivy BM25 full-text keyword indexing, fusing results via Reciprocal Rank Fusion to balance conceptual rules and exact code identifiers.' },
-      { label: 'Live Cache Invalidation', text: 'Maintains SHA-256 manifests across workspace specs, purging and rebuilding only modified file vectors in milliseconds to eliminate stale context.' },
-    ],
-    links: [
-      { label: 'Engine Source (Rust) ↗', url: 'https://github.com/vijayanant/compiled-intent' },
-      { label: 'ArchEval Benchmarks ↗', url: 'https://github.com/vijayanant/compiled-intent-research' },
-    ],
-  },
-  {
-    id: 'akshara',
-    title: 'Akshara',
-    titleUrl: 'https://github.com/vijayanant/akshara',
-    tag: 'Cryptography · Distributed Systems',
-    description: 'An offline-first, encrypted data architecture for collaborative state and sovereign data without trusted central servers.',
-    features: [
-      { label: 'Content-Addressed Merkle-DAGs', text: 'Deterministic DAG-CBOR state graphs with causal reconciliation independent of wall-clock time.' },
-      { label: 'Hierarchical Deterministic Identity', text: 'BIP-32-style master seed derivation providing functional branch isolation and key revocation walking.' },
-      { label: 'Topology-Independent Secrecy', text: 'Content-blind synchronization using XChaCha20-Poly1305 authenticated encryption, enabling sovereign data flow across untrusted relays.' },
-    ],
-    links: [
-      { label: 'Core Architecture (Rust) ↗', url: 'https://github.com/vijayanant/akshara' },
-      { label: 'Architecture Series ↗', url: 'https://vijayanant.com/series/exploring-the-sovereign-web/' },
-    ],
-  }
-];
+const projects = (await getCollection('projects')).map((entry) => entry.data);
 
 const organizationSchema = {
   '@context': 'https://schema.org',

@@ -3,9 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReportCard from '../components/ReportCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import ExtrapolationChart from '../components/ExtrapolationChart.astro';
-import LifecycleDiagram from '../components/LifecycleDiagram.astro';
-import CancellationDiagram from '../components/CancellationDiagram.astro';
+import ReportVisual from '../components/ReportVisual.astro';
 
 const reports = await getCollection('reports');
 reports.sort(
@@ -101,9 +99,7 @@ const organizationSchema = {
       <h2 class="section-title">Research Reports</h2>
       {reports.map((report) => (
         <ReportCard report={report}>
-          {report.id === 'newton-reborn' && <ExtrapolationChart slot="visual" />}
-          {report.id === 'compiled-intent' && <LifecycleDiagram slot="visual" />}
-          {report.id === 'autocombo' && <CancellationDiagram slot="visual" />}
+          <ReportVisual id={report.id} slot="visual" />
         </ReportCard>
       ))}
     </section>

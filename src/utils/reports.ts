@@ -3,6 +3,16 @@ const AUTHOR_URLS: Record<string, string> = {
   'Raghu Ugare': '/raghu/',
 };
 
+const VISUAL_TITLES: Record<string, string> = {
+  'newton-reborn': 'Empirical Extrapolation Breakdown',
+  autocombo: 'Two Representations, One Algebra',
+  'compiled-intent': 'Dual-Engine Verification Architecture',
+};
+
+export function resolveVisualTitle(id: string): string | undefined {
+  return VISUAL_TITLES[id];
+}
+
 const MONTHS = [
   'January',
   'February',

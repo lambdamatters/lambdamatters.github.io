@@ -5,15 +5,14 @@ import MetricsGrid from '../../components/MetricsGrid.astro';
 import BibtexDrawer from '../../components/BibtexDrawer.astro';
 import DataTable from '../../components/DataTable.astro';
 import ReferencesList from '../../components/ReferencesList.astro';
-import ExtrapolationChart from '../../components/ExtrapolationChart.astro';
-import LifecycleDiagram from '../../components/LifecycleDiagram.astro';
-import CancellationDiagram from '../../components/CancellationDiagram.astro';
+import ReportVisual from '../../components/ReportVisual.astro';
 import { stripMath } from '../../utils/math';
 import {
   formatReportDate,
   resolveAuthorUrl,
   resolveBibtex,
   resolveBibtexId,
+  resolveVisualTitle,
 } from '../../utils/reports';
 
 export async function getStaticPaths() {
@@ -31,6 +30,7 @@ const displayDate = formatReportDate(data.date, data.formattedDate);
 const primaryAuthorUrl = resolveAuthorUrl(data.author, data.authorUrl);
 const bibtexText = resolveBibtex(report.id, data);
 const bibtexId = resolveBibtexId(report.id, data.bibtexId);
+const visualTitle = resolveVisualTitle(report.id);
 
 function cleanDescription(summary?: string, fallback?: string): string {
   if (!summary) return fallback || '';
@@ -176,22 +176,10 @@ const scholarlyArticleSchema = {
     </section>
 
     <!-- Visual Architecture / Extrapolation Chart -->
-    {report.id === 'newton-reborn' && (
+    {visualTitle && (
       <section class="dossier-section">
-        <h2 class="section-title">Empirical Extrapolation Breakdown</h2>
-        <ExtrapolationChart />
-      </section>
-    )}
-    {report.id === 'autocombo' && (
-      <section class="dossier-section">
-        <h2 class="section-title">Two Representations, One Algebra</h2>
-        <CancellationDiagram />
-      </section>
-    )}
-    {report.id === 'compiled-intent' && (
-      <section class="dossier-section">
-        <h2 class="section-title">Dual-Engine Verification Architecture</h2>
-        <LifecycleDiagram />
+        <h2 class="section-title">{visualTitle}</h2>
+        <ReportVisual id={report.id} />
       </section>
     )}
 

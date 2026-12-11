@@ -1,0 +1,15 @@
+---
+import ExtrapolationChart from './ExtrapolationChart.astro';
+import LifecycleDiagram from './LifecycleDiagram.astro';
+import CancellationDiagram from './CancellationDiagram.astro';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+{id === 'newton-reborn' && <ExtrapolationChart />}
+{id === 'autocombo' && <CancellationDiagram />}
+{id === 'compiled-intent' && <LifecycleDiagram />}

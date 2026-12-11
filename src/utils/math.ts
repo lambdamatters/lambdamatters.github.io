@@ -36,9 +36,9 @@ function latexToPlain(math: string): string {
     [...body].every((c) => c in map) ? [...body].map((c) => map[c]).join('') : null;
   return math
     .replace(/\\(?:operatorname|mathrm|text|mathbf|mathbb)\{([^}]*)\}/g, '$1')
-    .replace(/\\([a-zA-Z]+)/g, (m, name) => LATEX_SYMBOLS[name] ?? name)
-    .replace(/\^\{([^}]*)\}|\^(-?\w)/g, (m, a, b) => script(SUPERSCRIPTS, a ?? b) ?? `^${a ?? b}`)
-    .replace(/_\{([^}]*)\}|_(\w)/g, (m, a, b) => script(SUBSCRIPTS, a ?? b) ?? `_${a ?? b}`)
+    .replace(/\\([a-zA-Z]+)/g, (_m, name) => LATEX_SYMBOLS[name] ?? name)
+    .replace(/\^\{([^}]*)\}|\^(-?\w)/g, (_m, a, b) => script(SUPERSCRIPTS, a ?? b) ?? `^${a ?? b}`)
+    .replace(/_\{([^}]*)\}|_(\w)/g, (_m, a, b) => script(SUBSCRIPTS, a ?? b) ?? `_${a ?? b}`)
     .replace(/\\[,;:! ]/g, ' ')
     .replace(/[{}]/g, '');
 }

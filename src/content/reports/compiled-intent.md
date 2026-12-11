@@ -55,7 +55,6 @@ bibtex: |
     month       = {October},
     url         = {https://lambdamatters.com/reports/compiled-intent/}
   }
-order: 1
 ---
 
 ### Syntax Is Blind to Intent

@@ -8,7 +8,11 @@ import LifecycleDiagram from '../components/LifecycleDiagram.astro';
 import CancellationDiagram from '../components/CancellationDiagram.astro';
 
 const reports = await getCollection('reports');
-reports.sort((a, b) => a.data.order - b.data.order);
+reports.sort(
+  (a, b) =>
+    b.data.date.localeCompare(a.data.date) ||
+    b.data.reportNumber.localeCompare(a.data.reportNumber)
+);
 
 const projects = [
   {

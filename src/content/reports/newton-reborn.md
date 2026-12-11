@@ -51,7 +51,6 @@ bibtex: |
     url         = {https://lambdamatters.com/reports/newton-reborn/},
     note        = {Code and data: https://github.com/raghuugare/newton_reborn}
   }
-order: 2
 ---
 
 ### The 21st-Century Newton Paradox

@@ -44,7 +44,6 @@ const reports = defineCollection({
     references: z.array(z.string()).optional(),
     bibtex: z.string(),
     bibtexId: z.string(),
-    order: z.number().default(1),
   }),
 });
 

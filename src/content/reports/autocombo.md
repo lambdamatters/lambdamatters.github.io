@@ -51,7 +51,6 @@ bibtex: |
     url         = {https://lambdamatters.com/reports/autocombo/},
     note        = {Code: https://github.com/lambdamatters/autocombo}
   }
-order: 3
 ---
 
 ### The Bundle-Matching Problem

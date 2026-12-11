@@ -1,18 +1,12 @@
 ---
 reportNumber: "LM-TR-2026-03"
-reportType: "Technical Report"
 title: "AutoCombo: From Prime-Factor Divisibility to Sparse Multiset Arithmetic for Promotional Bundle Matching"
 author: "Raghu Ugare"
-authorUrl: "/raghu/"
 coAuthors:
   - name: "Vijay Anant"
-    url: "/vijay/"
-institution: "LambdaMatters"
 date: "2026-11"
-formattedDate: "November 2026"
 disciplines: "Discrete Mathematics · Algorithms"
 summary: 'Given a shopping cart and a catalog of promotional bundles, which bundles can the customer actually claim? Assigning a distinct prime to each product turns every cart and bundle into a single integer, and by the fundamental theorem of arithmetic a cart contains a bundle exactly when the bundle''s integer divides the cart''s ($360 \bmod 12 = 0$). The practical refinement is never to build those integers: the prime exponents are just item counts, so divisibility becomes a count comparison and division becomes count subtraction over a sparse map. The result is an exact eligibility test in expected $O(k)$ time, where $k$ is the number of distinct items in the bundle, independent of catalog size.'
-ogImage: "/reports/autocombo-og.png"
 metricsTitle: "Key Properties"
 metrics:
   - num: "Exact"
@@ -24,7 +18,6 @@ metrics:
 downloadUrl: "/files/autocombo.pdf"
 repoUrl: "https://github.com/lambdamatters/autocombo"
 repoLabel: "Python Implementation & LaTeX Source ↗"
-isComingSoon: false
 tableData:
   title: "One Algebra, Two Representations"
   caption: "Both representations implement the same free commutative monoid of finite multisets, so every operation gives the same answer. Here k is the number of distinct items in a bundle and u the number of distinct items in the cart."
@@ -38,18 +31,6 @@ tableData:
     - ["Cost of a fresh residual cart", "", "big-integer division", "O(u + k)"]
 references:
   - "Ugare, R., & Anant, V. (2014). A Fast, Simple Algorithm to Compute the Optimal 'Combo' (AutoCombo, Version 1.0). LambdaMatters."
-bibtexId: "bibtex-03"
-bibtex: |
-  @techreport{ugare2026autocombo,
-    title       = {AutoCombo: From Prime-Factor Divisibility to Sparse Multiset Arithmetic for Promotional Bundle Matching},
-    author      = {Ugare, Raghu and Anant, Vijay},
-    institution = {LambdaMatters},
-    number      = {LM-TR-2026-03},
-    year        = {2026},
-    month       = {November},
-    url         = {https://lambdamatters.com/reports/autocombo/},
-    note        = {Code: https://github.com/lambdamatters/autocombo}
-  }
 ---
 
 ### The Bundle-Matching Problem

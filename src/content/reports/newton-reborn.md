@@ -1,15 +1,10 @@
 ---
 reportNumber: "LM-TR-2026-01"
-reportType: "Technical Report"
 title: "Newton Reborn: Discovering the Inverse-Square Law with Generative AI"
 author: "Raghu Ugare"
-authorUrl: "/raghu/"
-institution: "LambdaMatters"
 date: "2026-10"
-formattedDate: "October 2026"
 disciplines: "Mathematics · Machine Learning Optimization"
 summary: 'Can a machine rediscover a law of nature from noisy data alone? This pipeline combines machine learning and genetic programming to rediscover Newton''s law of gravitation ($F \propto m_1 m_2 / r^2$) from 20,000 noisy lab measurements, with no functional form assumed. A from-scratch Variational Autoencoder denoises the data; genetic programming and an RNN policy trained with risk-seeking REINFORCE then each independently find expressions algebraically identical to $m_1 m_2 / r^2$ (verified to $R^2 = 1.000$ against the true law). A black-box neural network reaches $R^2 = 0.996$ in-distribution but falls to $R^2 = 0.626$ at $1000\times$ beyond its training range; the discovered law keeps $R^2 \ge 0.98$ in every regime tested, including $R^2 = 0.998$ at $1000\times$.'
-ogImage: "/reports/newton-reborn-og.png"
 metrics:
   - num: "R² = 1.000"
     label: "Exact Law Recovery"
@@ -22,7 +17,6 @@ metrics:
 downloadUrl: "/files/newton-reborn.pdf"
 repoUrl: "https://github.com/raghuugare/newton_reborn"
 repoLabel: "Code, Data & LaTeX Sources ↗"
-isComingSoon: false
 tableData:
   title: "Extrapolation Benchmark: Black-Box Neural Network vs Discovered Symbolic Law"
   caption: "Evaluated across three regimes of increasing distance from the training distribution. Error is the median multiplicative error: ×1.05 means a typical prediction is 5% off. The black-box MLP's error grows from ×1.05 to ×5.92, while the discovered symbolic law stays at ×1.16 in every regime."
@@ -38,18 +32,6 @@ references:
   - "Hayes, C. F., et al. (2025). Deep Symbolic Optimization: Reinforcement Learning for Symbolic Mathematics. arXiv:2505.10762."
   - "Udrescu, S.-M., & Tegmark, M. (2020). AI Feynman: A Physics-Inspired Method for Symbolic Regression. Science Advances, 6(16)."
   - "Brunton, S. L., Proctor, J. L., & Kutz, J. N. (2016). Discovering Governing Equations from Data by Sparse Identification of Nonlinear Dynamical Systems (SINDy). PNAS, 113(15)."
-bibtexId: "bibtex-01"
-bibtex: |
-  @techreport{ugare2026newtonreborn,
-    title       = {Newton Reborn: Discovering the Inverse-Square Law with Generative AI},
-    author      = {Ugare, Raghu},
-    institution = {LambdaMatters},
-    number      = {LM-TR-2026-01},
-    year        = {2026},
-    month       = {October},
-    url         = {https://lambdamatters.com/reports/newton-reborn/},
-    note        = {Code and data: https://github.com/raghuugare/newton_reborn}
-  }
 ---
 
 ### The 21st-Century Newton Paradox

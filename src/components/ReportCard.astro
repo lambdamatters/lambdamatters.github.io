@@ -1,6 +1,7 @@
 ---
 import MetricsGrid from './MetricsGrid.astro';
 import { renderInlineMath } from '../utils/math';
+import { formatReportDate, resolveAuthorUrl } from '../utils/reports';
 
 interface Props {
   report: any;
@@ -10,6 +11,8 @@ const { report } = Astro.props;
 const { data, id } = report;
 const dossierUrl = `/reports/${id}/`;
 const summaryHtml = data.summary ? renderInlineMath(data.summary) : null;
+const displayDate = formatReportDate(data.date, data.formattedDate);
+const primaryAuthorUrl = resolveAuthorUrl(data.author, data.authorUrl);
 ---
 
 <article class="report-card" id={id}>
@@ -18,7 +21,7 @@ const summaryHtml = data.summary ? renderInlineMath(data.summary) : null;
     <span class="sep" aria-hidden="true">·</span>
     <span class="accession-code">{data.reportNumber}</span>
     <span class="sep" aria-hidden="true">·</span>
-    <time datetime={data.date}>{data.formattedDate}</time>
+    <time datetime={data.date}>{displayDate}</time>
     <span class="sep" aria-hidden="true">·</span>
     <span class="intersection-tag">{data.disciplines}</span>
   </div>
@@ -28,17 +31,20 @@ const summaryHtml = data.summary ? renderInlineMath(data.summary) : null;
   </h3>
 
   <p class="report-author">
-    {data.authorUrl ? (
-      <a href={data.authorUrl}>{data.author}</a>
+    {primaryAuthorUrl ? (
+      <a href={primaryAuthorUrl}>{data.author}</a>
     ) : (
       data.author
     )}
-    {data.coAuthors?.map((co: { name: string; url?: string }) => (
-      <>
-        {' & '}
-        {co.url ? <a href={co.url}>{co.name}</a> : co.name}
-      </>
-    ))}
+    {data.coAuthors?.map((co: { name: string; url?: string }) => {
+      const coUrl = resolveAuthorUrl(co.name, co.url);
+      return (
+        <>
+          {' & '}
+          {coUrl ? <a href={coUrl}>{co.name}</a> : co.name}
+        </>
+      );
+    })}
   </p>
 
   {summaryHtml && (
@@ -57,7 +63,7 @@ const summaryHtml = data.summary ? renderInlineMath(data.summary) : null;
     </a>
     {data.downloadUrl && (
       <a href={data.downloadUrl} class="pdf-download-link" target="_blank" rel="noopener">
-        Download PDF ↗
+        View PDF ↗
       </a>
     )}
   </div>

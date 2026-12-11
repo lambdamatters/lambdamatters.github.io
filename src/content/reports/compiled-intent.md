@@ -1,15 +1,10 @@
 ---
 reportNumber: "LM-TR-2026-02"
-reportType: "Technical Report"
 title: "Compiled Intent: Enforcing Architectural Invariants for LLM Coding Agents"
 author: "Vijay Anant"
-authorUrl: "/vijay/"
-institution: "LambdaMatters"
 date: "2026-10"
-formattedDate: "October 2026"
 disciplines: "Systems Architecture · AI Verification"
 summary: 'Code syntax is blind to intent: compilers and generic AI review bots applaud clean code while rubber-stamping fatal architectural violations because they only know what was built, not what is forbidden. Stuffing specification documents into prompts backfires: models use peripheral documentation as cognitive ammunition to rationalize developer shortcuts. Compitent compiles declared design intent into an AST-bounded offline coprocessor (~820 tokens), raising adversarial enforcement accuracy by $+15.4$ percentage points while cutting context payloads by $94.7\%$.'
-ogImage: "/reports/compiled-intent-og.png"
 metrics:
   - num: "+15.4%"
     label: "Adversarial Gain over Oracle"
@@ -26,7 +21,6 @@ benchmarkUrl: "https://github.com/vijayanant/compiled-intent-research"
 benchmarkLabel: "ArchEval Benchmark Suite ↗"
 authorEssayUrl: "https://vijayanant.com/posts/compiled-intent/"
 authorEssayLabel: "Author's Technical Essay ↗"
-isComingSoon: false
 tableData:
   title: "ArchEval Benchmark: Task-Level Accuracy & Context Footprint (N=117)"
   caption: "Evaluated across 117 benchmark items at temperature T=0 on local hardware. Accuracy values reported as Qwen 2.5 Coder (14B) / Gemma 3 (12B). Injected context reflects prompt overhead loaded into the model's Key-Value cache."
@@ -43,17 +37,6 @@ references:
   - "Barnett, S., Kurniawan, S., Thudumu, S., et al. (2024). Seven Failure Points When Engineering a Retrieval Augmented Generation System. CAIN 2024."
   - "Hui, B., Yang, J., Cui, Z., et al. (2024). Qwen2.5-Coder Technical Report. arXiv:2409.12186."
   - "Perry, D. E., & Wolf, A. L. (1992). Foundations for the Study of Software Architecture. ACM SIGSOFT Software Engineering Notes, 17(4), 40-52."
-bibtexId: "bibtex-02"
-bibtex: |
-  @techreport{anant2026compiledintent,
-    title       = {Compiled Intent: Enforcing Architectural Invariants for LLM Coding Agents},
-    author      = {Anant, Vijay},
-    institution = {LambdaMatters},
-    number      = {LM-TR-2026-02},
-    year        = {2026},
-    month       = {October},
-    url         = {https://lambdamatters.com/reports/compiled-intent/}
-  }
 ---
 
 ### Syntax Is Blind to Intent

@@ -16,7 +16,7 @@ const reports = defineCollection({
     })).optional(),
     institution: z.string().default('LambdaMatters'),
     date: z.string(),
-    formattedDate: z.string(),
+    formattedDate: z.string().optional(),
     disciplines: z.string(),
     summary: z.string().optional(),
     ogImage: z.string().optional(),
@@ -41,8 +41,8 @@ const reports = defineCollection({
       caption: z.string().optional(),
     }).optional(),
     references: z.array(z.string()).optional(),
-    bibtex: z.string(),
-    bibtexId: z.string(),
+    bibtex: z.string().optional(),
+    bibtexId: z.string().optional(),
   }),
 });
 

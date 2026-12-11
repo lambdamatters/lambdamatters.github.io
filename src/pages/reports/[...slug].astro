@@ -9,6 +9,12 @@ import ExtrapolationChart from '../../components/ExtrapolationChart.astro';
 import LifecycleDiagram from '../../components/LifecycleDiagram.astro';
 import CancellationDiagram from '../../components/CancellationDiagram.astro';
 import { stripMath } from '../../utils/math';
+import {
+  formatReportDate,
+  resolveAuthorUrl,
+  resolveBibtex,
+  resolveBibtexId,
+} from '../../utils/reports';
 
 export async function getStaticPaths() {
   const reports = await getCollection('reports');
@@ -21,6 +27,10 @@ export async function getStaticPaths() {
 const { report } = Astro.props;
 const { data } = report;
 const { Content } = await render(report);
+const displayDate = formatReportDate(data.date, data.formattedDate);
+const primaryAuthorUrl = resolveAuthorUrl(data.author, data.authorUrl);
+const bibtexText = resolveBibtex(report.id, data);
+const bibtexId = resolveBibtexId(report.id, data.bibtexId);
 
 function cleanDescription(summary?: string, fallback?: string): string {
   if (!summary) return fallback || '';
@@ -51,8 +61,11 @@ const scholarlyArticleSchema = {
   url: new URL(Astro.url.pathname, 'https://lambdamatters.com').href,
   image: reportOgImage,
   author: [
-    { name: data.author, url: data.authorUrl },
-    ...(data.coAuthors || []),
+    { name: data.author, url: primaryAuthorUrl },
+    ...(data.coAuthors || []).map((co) => ({
+      name: co.name,
+      url: resolveAuthorUrl(co.name, co.url),
+    })),
   ].map((a) => ({
     '@type': 'Person',
     name: a.name,
@@ -85,7 +98,7 @@ const scholarlyArticleSchema = {
         <span class="sep" aria-hidden="true">·</span>
         <span class="report-id">{data.reportNumber}</span>
         <span class="sep" aria-hidden="true">·</span>
-        <time datetime={data.date}>{data.formattedDate}</time>
+        <time datetime={data.date}>{displayDate}</time>
         <span class="sep" aria-hidden="true">·</span>
         <span class="dossier-tag">{data.disciplines}</span>
       </div>
@@ -94,21 +107,24 @@ const scholarlyArticleSchema = {
 
       <div class="dossier-byline">
         <span class="byline-label">{data.coAuthors?.length ? 'Authors:' : 'Author:'}</span>
-        {data.authorUrl ? (
-          <a href={data.authorUrl} class="author-name">{data.author}</a>
+        {primaryAuthorUrl ? (
+          <a href={primaryAuthorUrl} class="author-name">{data.author}</a>
         ) : (
           <span class="author-name">{data.author}</span>
         )}
-        {data.coAuthors?.map((co) => (
-          <>
-            <span class="author-sep">&amp;</span>
-            {co.url ? (
-              <a href={co.url} class="author-name">{co.name}</a>
-            ) : (
-              <span class="author-name">{co.name}</span>
-            )}
-          </>
-        ))}
+        {data.coAuthors?.map((co) => {
+          const coUrl = resolveAuthorUrl(co.name, co.url);
+          return (
+            <>
+              <span class="author-sep">&amp;</span>
+              {coUrl ? (
+                <a href={coUrl} class="author-name">{co.name}</a>
+              ) : (
+                <span class="author-name">{co.name}</span>
+              )}
+            </>
+          );
+        })}
         <span class="author-org">· LambdaMatters Research Studio</span>
       </div>
 
@@ -195,7 +211,7 @@ const scholarlyArticleSchema = {
 
     <!-- BibTeX Citation -->
     <section class="dossier-section">
-      <BibtexDrawer bibtex={data.bibtex} bibtexId={data.bibtexId} />
+      <BibtexDrawer bibtex={bibtexText} bibtexId={bibtexId} />
     </section>
   </main>
 </BaseLayout>
